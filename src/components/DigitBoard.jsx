@@ -1,45 +1,45 @@
-import { useState } from 'react'
-import Box from '@mui/material/Box'
-import Paper from '@mui/material/Paper'
-import Typography from '@mui/material/Typography'
-import DigitTile from './DigitTile'
+import { useState } from "react";
+import Box from "@mui/material/Box";
+import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
+import DigitTile from "./DigitTile";
 
-const INITIAL_DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+const INITIAL_DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 function DigitBoard() {
-  const [digits, setDigits] = useState(INITIAL_DIGITS)
-  const [draggedIndex, setDraggedIndex] = useState(null)
-  const [dragOverIndex, setDragOverIndex] = useState(null)
+  const [digits, setDigits] = useState(INITIAL_DIGITS);
+  const [draggedIndex, setDraggedIndex] = useState(null);
+  const [dragOverIndex, setDragOverIndex] = useState(null);
 
   const handleDragStart = (event, index) => {
-    event.dataTransfer.effectAllowed = 'move'
-    event.dataTransfer.setData('text/plain', String(digits[index]))
-    setDraggedIndex(index)
-  }
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", String(digits[index]));
+    setDraggedIndex(index);
+  };
 
   const handleDragOver = (event, index) => {
-    event.preventDefault()
-    event.dataTransfer.dropEffect = 'move'
-    setDragOverIndex(index)
-  }
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    setDragOverIndex(index);
+  };
 
   const handleDrop = (event, targetIndex) => {
-    event.preventDefault()
+    event.preventDefault();
 
-    if (draggedIndex === null || draggedIndex === targetIndex) return
+    if (draggedIndex === null || draggedIndex === targetIndex) return;
 
     setDigits((currentDigits) => {
-      const nextDigits = [...currentDigits]
-      const [movedDigit] = nextDigits.splice(draggedIndex, 1)
-      nextDigits.splice(targetIndex, 0, movedDigit)
-      return nextDigits
-    })
-  }
+      const nextDigits = [...currentDigits];
+      const [movedDigit] = nextDigits.splice(draggedIndex, 1);
+      nextDigits.splice(targetIndex, 0, movedDigit);
+      return nextDigits;
+    });
+  };
 
   const handleDragEnd = () => {
-    setDraggedIndex(null)
-    setDragOverIndex(null)
-  }
+    setDraggedIndex(null);
+    setDragOverIndex(null);
+  };
 
   return (
     <Box className="app-shell">
@@ -72,7 +72,7 @@ function DigitBoard() {
         </Typography>
       </Paper>
     </Box>
-  )
+  );
 }
 
-export default DigitBoard
+export default DigitBoard;

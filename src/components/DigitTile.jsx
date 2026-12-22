@@ -1,5 +1,5 @@
-import Paper from '@mui/material/Paper'
-import Typography from '@mui/material/Typography'
+import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
 
 function DigitTile({
   digit,
@@ -12,12 +12,12 @@ function DigitTile({
   onDragEnd,
 }) {
   const className = [
-    'digit-tile',
-    dragged ? 'is-dragging' : '',
-    dragOver ? 'is-drag-over' : '',
+    "digit-tile",
+    dragged ? "is-dragging" : "",
+    dragOver ? "is-drag-over" : "",
   ]
     .filter(Boolean)
-    .join(' ')
+    .join(" ");
 
   return (
     <Paper
@@ -35,7 +35,7 @@ function DigitTile({
         {digit}
       </Typography>
     </Paper>
-  )
+  );
 }
 
-export default DigitTile
+export default DigitTile;

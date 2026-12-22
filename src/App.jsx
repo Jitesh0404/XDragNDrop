@@ -1,8 +1,8 @@
-import DigitBoard from './components/DigitBoard'
-import './App.css'
+import DigitBoard from "./components/DigitBoard";
+import "./App.css";
 
 function App() {
-  return <DigitBoard />
+  return <DigitBoard />;
 }
 
-export default App
+export default App;
