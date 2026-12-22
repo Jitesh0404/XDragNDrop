@@ -48,7 +48,7 @@ function DigitBoard() {
           Drag &amp; Drop Digits
         </Typography>
         <Typography className="board-description" component="p" align="center">
-          Drag the boxes to reorder the digits 0-9.
+          Drag the boxes to reorder the digits 0&ndash;9.
         </Typography>
 
         <Box className="digit-grid">
